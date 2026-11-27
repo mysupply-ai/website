@@ -2958,71 +2958,6 @@
           "deprecated": false
         },
         "post": {
-          "operationId": "postCustomSupplierCollection",
-          "tags": [
-            "CustomSupplier"
-          ],
-          "responses": {
-            "201": {
-              "description": "CustomSupplier resource created",
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "$ref": "#/components/schemas/CustomSupplier.ImportJobView"
-                  }
-                }
-              },
-              "links": {
-                "GetCustomSupplierItem": {
-                  "operationId": "getCustomSupplierItem",
-                  "parameters": {
-                    "id": "$response.body#/id"
-                  },
-                  "description": "The `id` value returned in the response can be used as the `id` parameter in `GET /custom-suppliers/{id}`."
-                }
-              }
-            },
-            "400": {
-              "description": "Invalid input"
-            },
-            "422": {
-              "description": "Unprocessable entity"
-            }
-          },
-          "summary": "Creates a CustomSupplier resource.",
-          "description": "Creates a CustomSupplier resource.",
-          "parameters": [],
-          "requestBody": {
-            "description": "",
-            "content": {
-              "multipart/form-data": {
-                "schema": {
-                  "type": "object",
-                  "required": [
-                    "file",
-                    "organizationId"
-                  ],
-                  "properties": {
-                    "file": {
-                      "type": "string",
-                      "format": "binary"
-                    },
-                    "organizationId": {
-                      "type": "string",
-                      "format": "uuid"
-                    }
-                  }
-                }
-              }
-            },
-            "required": false
-          },
-          "deprecated": false
-        },
-        "parameters": []
-      },
-      "/custom-suppliers/create": {
-        "post": {
           "operationId": "createCustomSupplierCollection",
           "tags": [
             "CustomSupplier"
@@ -3087,6 +3022,71 @@
               }
             },
             "required": true
+          },
+          "deprecated": false
+        },
+        "parameters": []
+      },
+      "/custom-suppliers/import": {
+        "post": {
+          "operationId": "postCustomSupplierCollection",
+          "tags": [
+            "CustomSupplier"
+          ],
+          "responses": {
+            "201": {
+              "description": "CustomSupplier resource created",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/CustomSupplier.ImportJobView"
+                  }
+                }
+              },
+              "links": {
+                "GetCustomSupplierItem": {
+                  "operationId": "getCustomSupplierItem",
+                  "parameters": {
+                    "id": "$response.body#/id"
+                  },
+                  "description": "The `id` value returned in the response can be used as the `id` parameter in `GET /custom-suppliers/{id}`."
+                }
+              }
+            },
+            "400": {
+              "description": "Invalid input"
+            },
+            "422": {
+              "description": "Unprocessable entity"
+            }
+          },
+          "summary": "Creates a CustomSupplier resource.",
+          "description": "Creates a CustomSupplier resource.",
+          "parameters": [],
+          "requestBody": {
+            "description": "",
+            "content": {
+              "multipart/form-data": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "file",
+                    "organizationId"
+                  ],
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "format": "binary"
+                    },
+                    "organizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            },
+            "required": false
           },
           "deprecated": false
         },
@@ -31812,7 +31812,7 @@
               "type": "string"
             },
             "address": {
-              "$ref": "#/components/schemas/Address"
+              "$ref": "#/components/schemas/Address-custom_supplier.get.output_custom_supplier_address.get.output"
             },
             "email": {
               "format": "email",
@@ -31898,7 +31898,7 @@
               "type": "string"
             },
             "address": {
-              "$ref": "#/components/schemas/Address.jsonld"
+              "$ref": "#/components/schemas/Address-custom_supplier.get.output_custom_supplier_address.get.output"
             },
             "email": {
               "format": "email",
